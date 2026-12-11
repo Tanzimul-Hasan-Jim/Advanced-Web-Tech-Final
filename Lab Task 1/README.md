@@ -1,48 +1,26 @@
-﻿# Lab Task 1 - Foundation UI
+# Lab Task 1: Student Dashboard
 
-A static student dashboard demonstrating functional components, JSX, parent-to-child props, component composition, and custom CSS.
+This is my first React lab project. It displays a small student directory with a few summary details at the top of the page.
 
-## Run independently
+Each student card shows a name, ID, major, GPA, credits, and current courses. I made `StudentCard`, `CourseTag`, and `StatBadge` as separate components so the same pieces can be reused. The data is in `src/data/students.js`, and the page layout and colors are in `src/dashboard.css`.
 
-Requires Node.js 22.12+ (validated with Node 24) and npm. From this folder:
+## Run the project
+
+Install the packages and start Vite from this folder:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. For production: `npm run build`, then `npm run preview`.
+Open the local address shown in the terminal. To make a production build, run `npm run build`.
 
-## Structure
+## Project files
 
-- `public/avatar.svg`: local profile illustration, no external image service.
-- `src/main.jsx`: React StrictMode entry point.
-- `src/App.jsx`: composition and overview statistics.
-- `src/components/`: StudentCard, CourseTag, StatBadge, DashboardHeader.
-- `src/data/students.js`: four fictional student records.
-- `src/dashboard.css`: shared tokens and responsive styling.
-- `tests/dashboard.spec.js`: browser verification.
+- `src/App.jsx` puts the header, summary, and student cards together.
+- `src/components/` contains the dashboard components.
+- `src/data/students.js` contains the sample student information.
+- `src/dashboard.css` contains the styles and responsive layout.
+- `tests/dashboard.spec.js` contains the browser checks for the page.
 
-## PDF requirement mapping
-
-| Requirement | Implementation |
-| --- | --- |
-| StudentCard props | name, id, avatar, gpa, major plus credits and courses; four records rendered with stable ID keys |
-| CourseTag | courseName and color props; enrolled-course pills inside every card |
-| StatBadge | label/value component reused in overview and card statistics |
-| DashboardHeader | title, tagline, and working in-page navigation |
-| Custom CSS | color, typography, spacing, radius tokens; mobile/tablet/desktop layout |
-| Composition and validation | App passes data to children; PropTypes on all components (empty contracts for components without props) |
-
-React 18 is intentional: it runs the requested runtime PropTypes checks for function components. The instructor tutorial uses functional components, props, array rendering, and separate CSS; this project follows those concepts in JavaScript to demonstrate PropTypes explicitly.
-
-## Verification
-
-```sh
-npx playwright install chromium
-npm run lint
-npm run build
-npm test
-```
-
-Verified: lint, production build, and two Chromium tests. Tests launch the development server, check four cards/eight courses, statistics, navigation, loaded avatars, no console errors, and widths 375/768/1440. Desktop screenshot inspected. For a manual walkthrough, follow Students navigation and resize the browser; this lab intentionally has no search, favorites, or data mutation.
+The student names and information are sample data for the lab.
